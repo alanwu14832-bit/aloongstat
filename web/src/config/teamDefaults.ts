@@ -60,6 +60,9 @@ export const TEAM_DEFAULTS = {
    *  one, e.g. https://x.github.io/bafinstat), so link previews (LINE, Facebook…) get an absolute picture URL. A build
    *  whose base path differs from it keeps a relative picture. Set it after moving to your own domain. */
   siteUrl: 'https://aloongstat.mbaw.workers.dev',
+  /** VITE_TEAM_OPEN_PREGAME (1 / 0): 賽前近況 (the coaches' page before a game) open to everyone; off here, so it is for
+   *  教練、紀錄員、管理者 only (the user's call, 2026-12-01; the 系隊 opens it). */
+  openPregame: false,
   /** VITE_TEAM_OG_IMAGE: the 1200×630 link-preview picture: a file in web/public or a full URL. Without the file the
    *  build uses the logo and a small preview card. */
   ogImage: 'og.png',
@@ -115,6 +118,7 @@ export function resolveTeam(env: Record<string, string | boolean | undefined>): 
     accentInkDark: color('VITE_TEAM_ACCENT_INK_DARK', TEAM_DEFAULTS.accentInkDark),
     pitchRest: TEAM_DEFAULTS.pitchRest,
     siteUrl: siteUrl(str('VITE_TEAM_SITE_URL', '')) ?? TEAM_DEFAULTS.siteUrl,
+    openPregame: ((v) => (v ? !['0', 'false', 'no', 'off'].includes(v.toLowerCase()) : TEAM_DEFAULTS.openPregame))(str('VITE_TEAM_OPEN_PREGAME', '')),
     ogImage: str('VITE_TEAM_OG_IMAGE', TEAM_DEFAULTS.ogImage),
     description: str('VITE_TEAM_DESCRIPTION', TEAM_DEFAULTS.description),
     heroPhoto: str('VITE_TEAM_HERO_PHOTO', TEAM_DEFAULTS.heroPhoto),

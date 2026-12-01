@@ -22,6 +22,7 @@ import { playedGames } from '../data/filters'
 import { useAccess } from '../hooks/useAccess'
 import { MembersTeaser } from '../components/layout/Gate'
 import { cx } from '../lib/format'
+import { localDate } from '../lib/dates'
 import { GameCard, gameStar } from '../components/ui/GameCard'
 import { teamStories } from '../data/stories'
 import { scheduledGames } from '../data/schedule'
@@ -66,7 +67,7 @@ export function OverviewPage() {
   const seasonRows = useMemo(() => teamSeasons(summaries, s.batting, s.pitching, s.dataset, params), [summaries, s.batting, s.pitching, s.dataset, params])
   const setFilters = useDataStore((st) => st.setFilters)
   const filters = pageFilters
-  const next = useMemo(() => { const today = new Date().toISOString().slice(0, 10); return scheduledGames(s.dataset.games).find((g) => g.date >= today) }, [s.dataset.games])
+  const next = useMemo(() => { const today = localDate(); return scheduledGames(s.dataset.games).find((g) => g.date >= today) }, [s.dataset.games])
   const resetFilters = useDataStore((st) => st.resetFilters)
   const hasPlayed = useMemo(() => playedGames(s.full).length > 0, [s.full])
   // 一般人 see the season and the recent games; the full numbers are for the team's accounts (球員 and up)
