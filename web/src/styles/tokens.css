@@ -81,6 +81,8 @@
      Inter with 蘋方／思源黑體 for CJK). */
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
   --font-figure: "Barlow Semi Condensed", "SF Pro Display", "Inter", var(--font-sans);
+  /* numbers in Barlow, Chinese in the reading face (the stats cards, 2026-12-02) */
+  --font-figure-body: "Barlow Semi Condensed", var(--font-body, var(--font-sans));
   --font-display: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", var(--font-sans);
   --font-body: var(--font-sans);
   --tracking-display: -0.02em;
