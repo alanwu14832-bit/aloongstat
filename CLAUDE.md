@@ -211,6 +211,10 @@ settings). Setup and operations are in docs/SETUP.md and docs/HANDOVER.md; keep 
   and 左投／右投). The tables stay where they were (below the new cards) so the `#stats` links and `?sort=` keep working.
   Not drawn from the canvas: 失誤之後丟的分 by position (the data cannot say which error cost which run; the per-game
   unearned runs are shown instead). `src/test/dataViz.test.tsx`.
+  Fewer words (2026-12-03, the user: 「減少頁面中 unnecessary wording」; all three sites): no how-to lines a reader can see
+  by looking (點一張卡…, 新的在前；點一場看…, the idle /live paragraph); a long legend moves into the card's ⓘ (CountGrid / SplitsCard
+  球數 legend, BattedBallTable footnote); empty states are one short line (還沒有記左右投的打席); 本季看點 lines carry the numbers only
+  (「黃襄璟 31 打數 11 安」, the card already says what it ranks). New text: a number, a name, or an action — not an explanation.
   Here (no 黑／宋 switch) `--font-figure-body` falls back to the reading sans; the 總覽 keeps its own layout around the new cards.
 - 2026-11-25 (players' and recorders' asks): 打擊 page's 擊球強度 is a 強擊率 Hard Hit% bar chart (強 ÷ batted balls with a 強度);
   即時比分 shows 球速 (under each pitch of 本打席, the last one, the pitcher's 最快 today) lit 黃 125–134 / 紅 135+ (`speedTone` in
