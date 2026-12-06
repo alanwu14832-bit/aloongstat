@@ -246,6 +246,12 @@
   .recharts-wrapper :focus {
     outline: none;
   }
+  /* The keyboard still gets one: Tab stops on the chart itself (recharts' arrow-key layer). */
+  .recharts-surface:focus-visible,
+  .recharts-wrapper:focus-visible {
+    outline: 2px solid color-mix(in srgb, var(--ink) 55%, transparent);
+    outline-offset: 2px;
+  }
 }
 
 /* People who turn off transparency get a solid dim instead of a blurred backdrop. */
