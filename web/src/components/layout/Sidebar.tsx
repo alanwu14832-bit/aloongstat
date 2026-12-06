@@ -156,7 +156,8 @@ export function Sidebar() {
     >
       <CrackTexture opacity={0.08} fade="bottom" size="700px auto" position="left bottom" />
       <div className="relative"><Brand collapsed={collapsed} reduced={reduced} /></div>
-      <nav aria-label="主選單" className="relative flex-1 overflow-visible pt-2 pb-4">
+      {/* a long menu (紀錄員／管理者) on a short screen scrolls here; it used to squash the brand and run off the bottom */}
+      <nav aria-label="主選單" className="relative flex-1 min-h-0 overflow-y-auto overflow-x-hidden pt-2 pb-4">
         <NavList collapsed={collapsed} reduced={reduced} />
       </nav>
       <div className="relative"><SidebarAccount collapsed={collapsed} reduced={reduced} /></div>
