@@ -63,6 +63,9 @@ export const TEAM_DEFAULTS = {
   /** VITE_TEAM_OPEN_PREGAME (1 / 0): 賽前近況 (the coaches' page before a game) open to everyone; off here, so it is for
    *  教練、紀錄員、管理者 only (the user's call, 2026-12-01; the 系隊 opens it). */
   openPregame: false,
+  /** 限時動態's poster templates (斜切海報／直排姓名／左欄數據) and their brush face: the 系隊's own; this site leaves them out
+   *  (the user's call, 2026-11-26). No VITE_ variable. */
+  storyPosters: false,
   /** VITE_TEAM_OG_IMAGE: the 1200×630 link-preview picture: a file in web/public or a full URL. Without the file the
    *  build uses the logo and a small preview card. */
   ogImage: 'og.png',
@@ -117,6 +120,7 @@ export function resolveTeam(env: Record<string, string | boolean | undefined>): 
     accentInk: color('VITE_TEAM_ACCENT_INK', TEAM_DEFAULTS.accentInk),
     accentInkDark: color('VITE_TEAM_ACCENT_INK_DARK', TEAM_DEFAULTS.accentInkDark),
     pitchRest: TEAM_DEFAULTS.pitchRest,
+    storyPosters: TEAM_DEFAULTS.storyPosters,
     siteUrl: siteUrl(str('VITE_TEAM_SITE_URL', '')) ?? TEAM_DEFAULTS.siteUrl,
     openPregame: ((v) => (v ? !['0', 'false', 'no', 'off'].includes(v.toLowerCase()) : TEAM_DEFAULTS.openPregame))(str('VITE_TEAM_OPEN_PREGAME', '')),
     ogImage: str('VITE_TEAM_OG_IMAGE', TEAM_DEFAULTS.ogImage),
