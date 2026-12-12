@@ -1,0 +1,1 @@
+import{j as t,B as o,eD as r}from"./index-_VzgQ921.js";import{E as i}from"./EmptyState-1_0J7ZBp.js";import{C as a}from"./Card-C0hPdKK0.js";import"./InfoNote-xg7-m-aU.js";function p(){return t.jsx(a,{children:t.jsx(i,{icon:t.jsx(r,{}),title:"三振出局：找不到這個頁面",description:"網址可能已變更或不存在。回本壘重新站上打擊區。",action:t.jsx(o,{variant:"primary",to:"/",children:"回到總覽"})})})}export{p as NotFoundPage};
