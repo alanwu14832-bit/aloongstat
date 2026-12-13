@@ -123,6 +123,11 @@ settings). Setup and operations are in docs/SETUP.md and docs/HANDOVER.md; keep 
   cannot say "twice on purpose"). A caught fly (外飛／內飛／界外飛) never puts the batter on a base (FLY_CAUGHT in Record, GameEditor).
 - 回到網頁自動更新 (2026-11-27, ported from the other two sites): a phone back from sleep or a tab brought forward fetches the
   latest (`visibilitychange` / `online` / `focus` in store/data.ts, at most every 15 s), since live updates drop quietly meanwhile.
+- 紀錄規則檢查 (2026-12-13, the user's ask; all three sites): `thirdOutRule` blocks a run only when the third out is the batter
+  before first base or a forced runner — a caught fly is the play's first out (`caughtFly`: 外飛／內飛／界外飛／犧飛, a 雙殺 on
+  L／F／P), so a runner doubled off after it, or the batter who reached and was thrown out going on, is a timing play (warn).
+  `resultProblems` (in planProblems): 雙殺 needs two outs on the play, no 犧飛／犧觸 with two out, a 犧飛 needs a run, a 犧觸 must
+  move a runner up; 紀錄比賽 greys 雙殺／犧飛／犧觸 out with two out or the bases empty (`NOT_NOW`).
 - 看得清楚、按得到＋紀錄比賽球場好用 (2026-11-27, from an impeccable critique; all three sites): text-only colour tokens
   `--accent-text / --good-text / --warning-text / --critical-text` (styles/tokens.css, Tailwind `text-accent-text`…) for small text,
   the fills keep `--accent` etc.; `--accent-text` is the team's `accentText` (teamDefaults, VITE_TEAM_ACCENT_TEXT, written by
