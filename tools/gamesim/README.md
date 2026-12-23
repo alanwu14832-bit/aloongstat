@@ -39,7 +39,8 @@ Box Score、局分表拿去和手算的正確答案逐項比對——就像賽�
 
 ```bash
 # 這個網站本身不帶範例資料：檢查要用系隊的範例名單和 7 局制建置一份測試用的網站（不會上線）
-cd web && VITE_TEAM_SEED=1 VITE_TEAM_NAME=喝FIN就好BA VITE_TEAM_INNINGS=7 VITE_TEAM_FILE_PREFIX=BAFIN SKIP_ARCHIVE=1 npm run build && npx vite preview --port 4173 &   # 本機模式（不要設 VITE_SUPABASE_URL）
+export VITE_TEAM_SEED=1 VITE_TEAM_NAME=喝FIN就好BA VITE_TEAM_INNINGS=7 VITE_TEAM_FILE_PREFIX=BAFIN SKIP_ARCHIVE=1   # excel.mjs 也要用到，所以用 export
+(cd web && npm run build && npx vite preview --port 4173) &   # 本機模式（不要設 VITE_SUPABASE_URL）
 # 在裝得到 playwright 的地方執行（例如暫存資料夾：npm i --no-save playwright）
 node tools/gamesim/game1.mjs /tmp/out && node tools/gamesim/check1.mjs /tmp/out/game1-shown.json
 node tools/gamesim/game2.mjs /tmp/out && node tools/gamesim/check2.mjs /tmp/out/game2-shown.json
