@@ -212,6 +212,10 @@ settings). Setup and operations are in docs/SETUP.md and docs/HANDOVER.md; keep 
   game (`data-live-dot`, aria 「即時（比賽進行中）」); a lock on a tab — and on DataSwitch's 打擊／投球／守備 — whose page asks for
   more than the reader has (the 校隊's and 霸龍's gated sites signed out; 數據 then opens 總覽); 數據 opens the stats page this
   device read last (`bafin.data.last.v1`); a tap on the open tab scrolls to the top. `src/test/listImprovements.test.tsx`.
+- 換回舊版 (2026-12-23, tried locally for 霸龍 against the version before 全站檢查後的修正): start from the older commit of `main` and take
+  `web/worker`, `web/share` and `web/wrangler.jsonc` from the newer one, then push that as usual. Without the worker a file of the newer
+  version that is asked for afterwards is answered with index.html and kept for a year, so the newer version could not come back in
+  that browser. A progress saved by the newer version opens in the older one (it only carries one more field, `device`).
 - 全站檢查後的修正 (2026-12-23, the user: 「持續精進網頁內容、設計、功能、使用者介面」; all three sites; ten checks of the live sites as a fan, a player, a
   coach and a recorder on phones and iPads, each finding reproduced before it was fixed, next to outside research):
   紀錄比賽不掉資料 — **one device records a game at a time**: every sync reads the cloud's draft head first (`fetchDraftHead`, `state.device` =
