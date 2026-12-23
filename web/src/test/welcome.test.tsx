@@ -13,7 +13,7 @@ describe('總覽 before the first game', () => {
 
   it('welcomes the team and walks the first steps; a signed-out visitor gets the sign-in box right there, then the roster, then the first game', () => {
     const cloud = useDataStore.getState().cloud
-    useDataStore.setState({ base: EMPTY_DATASET, demo: false, cloud: { ...cloud, configured: true, user: null, isEditor: false } })
+    useDataStore.setState({ base: EMPTY_DATASET, demo: false, cloud: { ...cloud, configured: true, status: 'ready', user: null, isEditor: false } })
     useDataStore.getState().resetFilters()
     show()
     expect(screen.getByRole('heading', { name: /歡迎來到/ })).toBeInTheDocument()
@@ -22,7 +22,16 @@ describe('總覽 before the first game', () => {
     expect(within(screen.getByRole('dialog')).getAllByText('第一次使用').length).toBeGreaterThan(0)
     expect(screen.getByRole('link', { name: /去匯入/ })).toHaveAttribute('href', '/players')
     expect(screen.getByRole('link', { name: /開始紀錄/ })).toHaveAttribute('href', '/record')
-    expect(screen.queryByText('目前篩選條件下沒有比賽')).toBeNull()
+    expect(screen.queryByText('這個篩選沒有比賽')).toBeNull()
+    useDataStore.setState({ cloud })
+  })
+
+  it('says nothing about the season before the database has answered', () => {
+    const cloud = useDataStore.getState().cloud
+    useDataStore.setState({ base: EMPTY_DATASET, demo: false, importedAt: null, cloud: { ...cloud, configured: true, status: 'loading', user: null, isEditor: false } })
+    show()
+    expect(screen.queryByRole('heading', { name: /歡迎來到/ })).toBeNull()
+    expect(screen.queryByText('還沒有比賽紀錄')).toBeNull()
     useDataStore.setState({ cloud })
   })
 
@@ -31,7 +40,7 @@ describe('總覽 before the first game', () => {
     useDataStore.getState().resetFilters()
     useDataStore.getState().setFilters({ opponent: ['沒有這一隊'] })
     show()
-    expect(screen.getByText('目前篩選條件下沒有比賽')).toBeInTheDocument()
+    expect(screen.getByText('這個篩選沒有比賽')).toBeInTheDocument()
     expect(screen.queryByRole('heading', { name: /歡迎來到/ })).toBeNull()
     useDataStore.getState().resetFilters()
   })
