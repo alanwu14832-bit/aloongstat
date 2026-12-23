@@ -5,6 +5,7 @@ import { Tabs } from './Tabs'
 import { AccountExistsError, signInWithPassword, signUpWithPassword } from '../../data/supabase'
 import { checkNewPassword } from '../../data/editors'
 import { useDataStore } from '../../store/data'
+import { errorText } from '../../lib/errorText'
 
 // (快速登入, the shared password, is no longer offered: every 球員, 紀錄員 and 管理者 signs in with their own account)
 type Mode = 'password' | 'signup'
@@ -21,7 +22,7 @@ export function LoginForm({ onDone, autoFocus, intro }: { onDone?: () => void; a
   const [msg, setMsg] = useState<string | null>(null)
   const run = async (fn: () => Promise<void>, ok: string, done = false) => {
     setBusy(true); setMsg(null)
-    try { await fn(); setMsg(ok); if (done) onDone?.() } catch (e) { setMsg(e instanceof Error ? e.message : String(e)) } finally { setBusy(false) }
+    try { await fn(); setMsg(ok); if (done) onDone?.() } catch (e) { setMsg(errorText(e)) } finally { setBusy(false) }
   }
   return (
     <form className="flex flex-col gap-2.5 text-[13px]" onSubmit={(e) => {
