@@ -22,7 +22,7 @@ export function HeroPlanes({ photo }: { photo?: ReactNode }) {
         <div className="hero-slab absolute inset-x-0 top-0 h-[200px] sm:inset-y-0 sm:left-auto sm:right-0 sm:h-auto sm:w-[46%] bg-[#ffe996] overflow-hidden" style={{ translate: '0 calc(var(--hp, 0) * -10px)' }}>
           <div className="absolute -inset-[10%]" style={{ translate: '0 calc(var(--hp, 0) * 22px)' }}><CrackTexture color="#ffc700" size="900px auto" position="left top" /></div>
           {/* near: the mascot */}
-          <img src={teamAsset('mascot-shadow.png')} alt="" width={447} height={447} draggable={false}
+          <img src={teamAsset('mascot-shadow.webp')} alt="" width={447} height={447} draggable={false}
             className="hero-settle absolute right-0 bottom-0 h-full w-auto max-w-none select-none origin-bottom-right" style={{ scale: 'calc(1 + var(--hp, 0) * 0.07)' }} />
         </div>
       )}

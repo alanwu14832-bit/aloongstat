@@ -54,6 +54,8 @@ await backToList()
 await ed.getByRole('button', { name: /比賽資訊/ }).click(); await p.waitForTimeout(200)
 await ed.getByLabel('場地').fill('新生棒球場')
 await ed.getByRole('button', { name: '儲存修改' }).click(); await p.waitForTimeout(1500)
+// (since 2026-11-25 the editor stays open after a save: 結束修改 goes back to the game page)
+await ed.getByRole('button', { name: '結束修改', exact: true }).click(); await p.waitForTimeout(500)
 
 // ---------------------------------------------------------------- what the site shows now
 const dlg = p.getByRole('dialog').last()
@@ -100,3 +102,4 @@ const fe = after.base.fielding.filter((f) => f.gameId === G && f.e)
 cmp('守備紀錄的失誤', fe.map((f) => `${f.player} ${f.e}`).join('、') || '沒有', '沒有')
 cmp('錯誤訊息', errs.length, 0)
 console.log(bad ? `共 ${bad} 處不符` : `全部相符：5 項修改後，打者 ${Object.keys(BAT).length} 人 × ${batCols.length} 項、投手 2 人 × ${pitCols.length} 項、局分表、場地、守備失誤`)
+if (bad) process.exitCode = 1

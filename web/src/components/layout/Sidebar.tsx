@@ -151,7 +151,7 @@ export function Sidebar() {
       initial={false}
       animate={{ width }}
       transition={reduced ? { duration: 0 } : WIDTH_TRANSITION}
-      className="brand-panel hidden side:flex print:hidden flex-col sticky top-0 h-screen shrink-0 z-40"
+      className="brand-panel hidden side:flex print:hidden! flex-col sticky top-0 h-screen shrink-0 z-40"
       style={{ width }}
     >
       <CrackTexture opacity={0.08} fade="bottom" size="700px auto" position="left bottom" />

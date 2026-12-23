@@ -1,4 +1,4 @@
-"""Run: python3 tools/brand/cracks.py web/public/cracks.png 1800 1200   (needs numpy and Pillow)
+"""Run: python3 tools/brand/cracks.py web/public/cracks.webp 1800 1200   (needs numpy and Pillow)
 
 Cracked dry-ground texture like the 霸龍 brand artwork: irregular cells with wavy cracks of varying thickness,
 plus short dead-end branches. Output: white lines on transparent (used as a CSS mask, tinted gold)."""
@@ -47,5 +47,5 @@ for i in idx[: (W * H) // 26000]:
         if width < 1.2: break
 img = img.filter(ImageFilter.GaussianBlur(0.9)).point(lambda v: 255 if v > 110 else int(v * 2.2))
 rgba = Image.new('RGBA', (W, H), (255, 255, 255, 0)); rgba.putalpha(img)
-rgba.save(out, optimize=True)
+rgba.save(out, **({'lossless': True, 'method': 6} if out.endswith('.webp') else {'optimize': True}))   # (WebP: 77 KB, the PNG was 192)
 print('saved', out)
