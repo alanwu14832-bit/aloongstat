@@ -30,7 +30,6 @@ export function IdleBoard({ last, ds, next, note }: { last?: GameSummary; ds: Da
       {note && <p className="px-[var(--card-x)] text-[14px] text-critical-text">{note}</p>}
       {/* 霸龍's own: the next game on the navy board beside the team's yellow artwork (the other sites have a white card here) */}
       <section aria-label="下一場" className="brand-board relative overflow-hidden rounded-[var(--radius)] grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_300px]">
-        <YellowPanel className="h-[200px] md:h-auto md:min-h-[240px] md:order-last" />
         <div className="relative min-w-0 px-[var(--card-x)] py-[var(--card-y)] flex flex-col">
           <CrackTexture opacity={0.1} fade="top-right" />
           <div className="relative flex items-center justify-between gap-4"><h2 className="card-title text-ink">下一場</h2><Button size="sm" variant="outline" to="/games?view=schedule" className="shrink-0">看賽程</Button></div>
@@ -42,6 +41,8 @@ export function IdleBoard({ last, ds, next, note }: { last?: GameSummary; ds: Da
             </div>
           ) : <p className="relative mt-auto pt-3 text-[17px] text-ink-2">還沒排定</p>}
         </div>
+        {/* (the words first: on a phone the artwork stands under them) */}
+        <YellowPanel className="h-[200px] md:h-auto md:min-h-[240px]" />
       </section>
     </>
   )
