@@ -67,6 +67,34 @@
   --warning-text: #8a6200;
   --critical-text: #b93a30;
 
+  /* 圖表上的兩邊 (2026-12-24, the art direction: a colour means one thing): ours in the team's colour, pale where he is below
+     the team's own average, the opponents grey. --ours and --ours-ink (the figures on it) come with the team
+     (config/teamDefaults accentCss); these are their fallbacks. */
+  --ours: var(--accent);
+  --ours-ink: #17120a;
+  --ours-pale: color-mix(in srgb, var(--ours) 38%, var(--surface));
+  /* on a tint of our colour about two thirds deep: the page's ink in the light theme, the colour's own in the dark one */
+  --ours-mid-ink: var(--ink);
+  --theirs: var(--series-2);
+  --theirs-soft: color-mix(in srgb, var(--series-2) 66%, var(--surface));
+
+  /* 計分板 (2026-12-24): the team's navy in either theme. Its numbers hang on plates; lit (the logo's gold) is only what has just
+     been scored, the side at bat and the half being played. */
+  --board: var(--brand-navy);
+  --board-ink: #f5f7fb;
+  --board-soft: rgba(245, 247, 251, 0.8);
+  --board-line: rgba(245, 247, 251, 0.16);
+  --board-dim: #96a2b5;
+  --board-plate: #143252;
+  --board-slot: #00132a;
+  /* a player's photo on a white card (本打席): the ground he stands on, and his number where he has no photo */
+  --photo-pale: #e7ecf3; --photo-number: #ccd5e1;
+  /* the other side's figure in a score (「11:10」) */
+  --score-dim: #6c778a;
+  --board-lit: var(--accent-board);
+  --board-lit-ink: var(--accent-board-ink);
+  --board-number: #1c3f63; /* a player without a photo: his number, faint on the board */
+
   /* one radius scale: 14 for containers, 10 for controls and chips inside them */
   --radius: 14px;
   --radius-sm: 10px;
@@ -122,12 +150,14 @@
     --surface: #0e1828;
     --surface-2: #152237;
     --surface-3: #1f2d45;
+    --photo-pale: #1b2a42; --photo-number: #2c3d58; --score-dim: #97a2b4;
     --border: rgba(255, 255, 255, 0.08);
     --border-strong: rgba(255, 255, 255, 0.16);
     --ink: #f2f5fa;
     --ink-2: #c4ccd8;
     --muted: #97a2b4;
     --accent: #f4cb21;
+    --ours-mid-ink: var(--ours-ink);
     --accent-ink: #011d3b;
     --accent-soft: color-mix(in srgb, var(--accent) 16%, transparent);
     --grid: #1b273b;
@@ -184,12 +214,14 @@
   --surface: #0e1828;
   --surface-2: #152237;
   --surface-3: #1f2d45;
+  --photo-pale: #1b2a42; --photo-number: #2c3d58; --score-dim: #97a2b4;
   --border: rgba(255, 255, 255, 0.08);
   --border-strong: rgba(255, 255, 255, 0.16);
   --ink: #f2f5fa;
   --ink-2: #c4ccd8;
   --muted: #97a2b4;
   --accent: #f4cb21;
+  --ours-mid-ink: var(--ours-ink);
   --accent-ink: #011d3b;
   --accent-soft: color-mix(in srgb, var(--accent) 16%, transparent);
   --grid: #1b273b;

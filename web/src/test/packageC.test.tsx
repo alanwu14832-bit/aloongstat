@@ -1,7 +1,7 @@
 /**
  * 2026-11-27 impeccable critique, package C: leaders on one minimum (規定打席) with 樣本還小 until someone reaches it, the
- * 球員 page opening on the player this device last looked at, and 即時比分 between games showing the last score (霸龍's own
- * navy board).
+ * 球員 page opening on the player this device last looked at, and 即時比分 between games showing the last score and the next
+ * game instead of a dead end.
  */
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { cleanup, render, screen, within } from '@testing-library/react'
@@ -12,7 +12,9 @@ import { LivePage } from '../pages/Live'
 import { useDataStore } from '../store/data'
 import { SEED_DATASET } from '../data/seed'
 import { DEFAULT_FILTERS } from '../data/types'
-import { summarizeGame } from '../data/stats'
+import { playedGames } from '../data/filters'
+import { resultText, summarizeGame } from '../data/stats'
+import { readBoard } from './boardRead'
 import { qualifiedBatters } from '../data/stories'
 import { minPlateAppearances } from '../data/qualify'
 
@@ -60,12 +62,14 @@ describe('球員 opens on the player this device last looked at', () => {
 })
 
 describe('即時比分 between games', () => {
-  it('the navy board shows how the last game ended and links to it (霸龍 keeps its own board)', () => {
-    const last = [...SEED_DATASET.games].filter((g) => !g.status).sort((a, b) => (a.date < b.date ? 1 : -1))[0]
-    const s = summarizeGame(SEED_DATASET, last)
+  it('shows how the last game ended and where the schedule is', () => {
+    const last = playedGames(SEED_DATASET).slice(-1)[0]
+    const s = summarizeGame(SEED_DATASET, last, new Set())
     at('/live')
-    const board = screen.getByRole('region', { name: '目前沒有進行中的比賽' })
-    expect(board.textContent).toContain(`${s.runsUs}:${s.runsOpp}`)
-    expect(within(board).getByRole('link', { name: '看最近一場' })).toBeInTheDocument()
+    expect(screen.getByText('目前沒有進行中的比賽')).toBeInTheDocument()
+    const box = screen.getByRole('region', { name: `最近一場 ${resultText(s.result)} ${s.runsUs}:${s.runsOpp}` })
+    expect(readBoard(box).scores).toEqual((last.homeAway === '客' ? [s.runsUs, s.runsOpp] : [s.runsOpp, s.runsUs]).map(String))
+    expect(within(box).getByRole('link', { name: '看這場的成績' })).toBeInTheDocument()
+    expect(within(screen.getByRole('region', { name: '下一場' })).getByRole('link', { name: '看賽程' })).toBeInTheDocument()
   })
 })
