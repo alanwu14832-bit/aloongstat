@@ -30,15 +30,6 @@ export function HeroPlanes({ photo }: { photo?: ReactNode }) {
   )
 }
 
-/** The card the opening sits in: the navy board (white ink, the logo's gold for the big numbers). */
-export const HERO_SECTION = 'brand-board'
 /** The stage's height without a photo (the slab takes the top 200px on a phone, so the words start under it). */
 export const HERO_STAGE_DRAWN = 'min-h-[440px] sm:min-h-[340px] lg:min-h-[380px]'
 export const HERO_TITLE_DRAWN = 'sm:max-w-[52%]'
-/** The scrim under the words when they sit on the photo (r,g,b): the team's navy. */
-export const HERO_SCRIM = '1,20,42'
-export const HERO_INK = 'text-white'
-export const HERO_INK_SOFT = 'text-[rgba(255,255,255,0.76)]'
-/** the team name's small line and the record figure: the logo's gold */
-export const HERO_KICKER = 'text-[var(--brand-gold)]'
-export const HERO_RECORD = 'text-[var(--brand-gold)]'
