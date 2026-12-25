@@ -10,6 +10,7 @@ import { useUiStore } from '../../store/ui'
 import { SidebarAccount } from './SidebarAccount'
 import { useMediaQuery, usePrefersReducedMotion } from '../../hooks/useMediaQuery'
 import { cx } from '../../lib/format'
+import { BASE, EASE, FAST, SPRING } from '../../lib/motion'
 import { Sheet } from '../ui/Sheet'
 import { ThemeToggle } from './ThemeToggle'
 import { useGameWaits } from './WaitingLine'
@@ -22,8 +23,7 @@ import { TEAM } from '../../config/team'
 export const SIDEBAR_WIDTH = 248
 export const SIDEBAR_WIDTH_COLLAPSED = 72
 
-const EASE = [0.22, 1, 0.36, 1] as const
-const WIDTH_TRANSITION = { type: 'tween', duration: 0.24, ease: EASE } as const
+const WIDTH_TRANSITION = { type: 'tween', duration: BASE, ease: EASE } as const
 
 interface NavListProps {
   collapsed: boolean
@@ -69,7 +69,7 @@ function NavList({ collapsed, reduced }: NavListProps) {
                         <motion.span
                           layoutId="nav-active"
                           className="absolute inset-0 rounded-[10px] bg-surface-3"
-                          transition={reduced ? { duration: 0 } : { type: 'spring', visualDuration: 0.25, bounce: 0.05 }}
+                          transition={reduced ? { duration: 0 } : SPRING}
                         >
                           {/* the team's gold marks the page you are on */}
                           <span className="absolute left-0 top-2 bottom-2 w-[3px] rounded-full bg-accent" />
@@ -81,7 +81,7 @@ function NavList({ collapsed, reduced }: NavListProps) {
                         className="relative ml-3"
                         initial={false}
                         animate={{ opacity: collapsed ? 0 : 1 }}
-                        transition={reduced ? { duration: 0 } : { duration: 0.16, ease: EASE, delay: collapsed ? 0 : 0.06 }}
+                        transition={reduced ? { duration: 0 } : { duration: FAST, ease: EASE, delay: collapsed ? 0 : 0.06 }}
                         aria-hidden={collapsed}
                       >
                         {label}
@@ -96,7 +96,7 @@ function NavList({ collapsed, reduced }: NavListProps) {
                     className={cx(
                       'pointer-events-none absolute left-full top-1/2 -translate-y-1/2 ml-2 z-50 whitespace-nowrap',
                       'rounded-[6px] bg-ink text-bg text-xs font-medium px-2 py-1 shadow-[var(--shadow-hover)]',
-                      'opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-100 motion-reduce:transition-none',
+                      'opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-[var(--dur-fast)] motion-reduce:transition-none',
                     )}
                   >
                     {label}
@@ -119,7 +119,7 @@ function Brand({ collapsed, reduced }: { collapsed: boolean; reduced: boolean })
         className="ml-2.5 leading-none min-w-0"
         initial={false}
         animate={{ opacity: collapsed ? 0 : 1 }}
-        transition={reduced ? { duration: 0 } : { duration: 0.16, ease: EASE, delay: collapsed ? 0 : 0.06 }}
+        transition={reduced ? { duration: 0 } : { duration: FAST, ease: EASE, delay: collapsed ? 0 : 0.06 }}
         aria-hidden={collapsed}
       >
         <div className="text-[14px] font-bold text-ink leading-4 tracking-[-0.01em] font-display">{TEAM.org}</div>
@@ -174,7 +174,7 @@ export function Sidebar() {
           className="flex items-center h-9 w-full rounded-[var(--radius-sm)] pl-[13px] pr-3 text-ink-2 hover:text-ink hover:bg-surface-2 overflow-hidden whitespace-nowrap cursor-pointer transition-colors motion-reduce:transition-none"
         >
           {collapsed ? <PanelLeftOpen className="size-[18px] shrink-0" strokeWidth={1.8} /> : <PanelLeftClose className="size-[18px] shrink-0" strokeWidth={1.8} />}
-          <motion.span className="ml-3 text-[12px]" initial={false} animate={{ opacity: collapsed ? 0 : 1 }} transition={reduced ? { duration: 0 } : { duration: 0.16, ease: EASE }} aria-hidden={collapsed}>
+          <motion.span className="ml-3 text-[12px]" initial={false} animate={{ opacity: collapsed ? 0 : 1 }} transition={reduced ? { duration: 0 } : { duration: FAST, ease: EASE }} aria-hidden={collapsed}>
             收合側邊欄 <kbd className="ml-1.5 text-muted font-body text-[11px]">{SHORTCUT}</kbd>
           </motion.span>
         </button>
